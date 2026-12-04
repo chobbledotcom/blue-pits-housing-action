@@ -18,6 +18,23 @@ blocks:
       Many of the people who come to our activities group experience mental health problems or learning difficulties.  Our fun and engaging sessions help them to socialise and integrate with the wider community, supporting their well-being and happiness. Our tenants love coming to our sessions, learning new skills and improving their independence with the help of our trained and professional staff.
 
       Our activity base is the Landings WellbeingHub, at Unit 8 The Landings, 157 Oldham Road, Rochdale. It runs a free daily timetable of activities for Blue Pits Housing Action and Newbarn Ltd tenants.
+  - type: gallery
+    intro_content: |
+      Photos from [our Facebook page](https://www.facebook.com/bluepitshousingaction/).
+    aspect_ratio: "3/4"
+    items:
+      - image: /images/facebook-posts/2025-11-28T14-30-19Z-1432597818872997-2.jpg
+        caption: Pool and games at the Landings WellbeingHub
+      - image: /images/facebook-posts/2025-11-28T14-30-19Z-1432597818872997-5.jpg
+        caption: Darts nights and friendly competition
+      - image: /images/facebook-posts/2026-09-10T16-55-51Z-1694548426011267-3.jpg
+        caption: Learning to cook healthy meals together
+      - image: /images/facebook-posts/2026-09-10T16-55-51Z-1694548426011267-2.jpg
+        caption: Getting active on our Lake District holiday
+      - image: /images/facebook-posts/2026-09-10T16-55-51Z-1694548426011267-4.jpg
+        caption: Meals out and time together
+      - image: /images/facebook-posts/2026-09-10T16-55-51Z-1694548426011267.jpg
+        caption: The whole group on our Lake District holiday
   - type: table-of-contents
     title: Jump to Activity
     levels: "2"

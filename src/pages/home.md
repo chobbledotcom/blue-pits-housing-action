@@ -29,7 +29,26 @@ blocks:
 
       - Experience of working with adults, including young and older adults with complex support needs including learning disabilities, substance misuse issues, severe and enduring mental health issues, self-harming behaviours, including self-neglect, dual diagnosis, care leavers, victims of abuse, those at risk of offending and re-offending.
       - Extensive experience of providing accommodation and support services for adults with learning disabilities, mental health problems, including Mentally Disordered Offenders with complex support needs and as stated above.
-      - Extensive experience of promoting independence to service users who have failed to gain from, or been rejected by, other support agencies for not complying with the implicit or explicit expectations of those agencies.
+      - Extensive experience of promoting independence to service users who have failed to gain from, or have been rejected by, other support agencies for not complying with the implicit or explicit expectations of those agencies.
+  - type: gallery
+    intro_content: |
+      ## Life at Blue Pits
+
+      Photos from [our Facebook page](https://www.facebook.com/bluepitshousingaction/).
+    aspect_ratio: "3/4"
+    items:
+      - image: /images/facebook-posts/2026-09-10T16-55-51Z-1694548426011267.jpg
+        caption: The whole group on our Lake District holiday
+      - image: /images/facebook-posts/2026-09-10T16-55-51Z-1694548426011267-2.jpg
+        caption: Kayaking on the Lake District holiday
+      - image: /images/facebook-posts/2026-09-10T16-55-51Z-1694548426011267-4.jpg
+        caption: Meals out and time together
+      - image: /images/facebook-posts/2025-11-28T14-30-19Z-1432597818872997-2.jpg
+        caption: Our games room at the Landings WellbeingHub
+      - image: /images/facebook-posts/2025-11-28T14-30-19Z-1432597818872997-5.jpg
+        caption: Darts, games and good company
+      - image: /images/facebook-posts/2026-09-10T16-55-51Z-1694548426011267-3.jpg
+        caption: Learning to cook healthy meals together
   - type: markdown
     dark: true
     content: |
