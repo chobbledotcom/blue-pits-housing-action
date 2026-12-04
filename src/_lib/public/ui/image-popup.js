@@ -15,12 +15,12 @@ import { createElement } from "#public/utils/dom.js";
 /* jscpd:ignore-start -- declaration data: popup selector constants */
 const TRACK = "[data-popup-track]";
 const THUMBS = "[data-popup-thumbs]";
+const CAPTION = "[data-popup-caption]";
 const STATUS = "[data-popup-status]";
 const NAV = "[data-nav]";
 const CLOSE = "[data-popup-close]";
 const THUMB = "[data-popup-thumb]";
 /* jscpd:ignore-end */
-
 const SLIDE_SIZES = "100vw";
 const THUMB_SIZES = "96px";
 
@@ -77,10 +77,15 @@ const setCurrentIndex = (dialog, index) => {
       if (img) img.setAttribute("loading", "eager");
     }
   };
-
   const total = getSlides(dialog).length;
   dialog.dataset.index = String(index);
   dialog.querySelector(STATUS).textContent = `Image ${index + 1} of ${total}`;
+  const captionEl = dialog.querySelector(CAPTION);
+  if (captionEl) {
+    const caption = getSlides(dialog)[index]?.dataset.caption || "";
+    captionEl.textContent = caption;
+    captionEl.hidden = !caption;
+  }
   updateNav(dialog, index, total);
   updateThumbs(dialog, index);
   eagerLoadNeighbours(dialog, index);
@@ -114,6 +119,8 @@ export const openImagePopup = ({ wrappers, startIndex, trigger }) => {
 
     const buildSlide = (wrapper) => {
       const slide = createElement("div", "popup-slide");
+      const caption = wrapper.parentElement?.dataset.caption || "";
+      if (caption) slide.dataset.caption = caption;
       const clone = wrapper.cloneNode(true);
       setImageSizes(clone, SLIDE_SIZES);
       clearLqipOnLoad(clone);

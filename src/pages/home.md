@@ -8,8 +8,8 @@ eleventyNavigation:
   order: 0
 blocks:
   - type: image-background
-    image: /images/facebook-posts/2026-09-10T16-55-51Z-1694548426011267-5.jpg
-    image_alt: Two tenants smiling by the foot pool on our Lake District holiday
+    image: /images/facebook-posts/2025-07-10T17-38-47Z-1304012165064897.jpg
+    image_alt: Tenants and staff cheering together in the sunshine at Rugby Road Bowling Club
     tint: true
     parallax: true
     class: hero-photo
@@ -77,10 +77,8 @@ blocks:
     items:
       - image: /images/facebook-posts/2026-09-10T16-55-51Z-1694548426011267.jpg
         caption: The whole group together on our Lake District holiday
-      - image: /images/facebook-posts/2025-07-10T17-38-47Z-1304012165064897.jpg
-        caption: A sunny afternoon at Rugby Road Bowling Club
-      - image: /images/facebook-posts/2025-11-28T14-30-19Z-1432597818872997-2.jpg
-        caption: Pool and games in the Landings WellbeingHub games room
+      - image: /images/facebook-posts/2026-09-10T16-55-51Z-1694548426011267-5.jpg
+        caption: Foot pool and plenty of laughs on our Lake District holiday
       - image: /images/facebook-posts/2025-10-26T10-18-40Z-1402391441893635-3.jpg
         caption: By the sea on our group holiday in Menorca
       - image: /images/facebook-posts/2026-09-10T16-55-51Z-1694548426011267-2.jpg
@@ -141,8 +139,8 @@ blocks:
         name: Fulfilling aspirations
         description: Working alongside each tenant so they have real choice and control over where and how they live.
   - type: image-background
-    image: /images/facebook-posts/2025-07-10T17-38-47Z-1304012165064897.jpg
-    image_alt: Tenants and staff smiling together on the bowling green at Rugby Road Bowling Club
+    image: /images/facebook-posts/2025-03-17T12-39-50Z-1203318625134252.jpg
+    image_alt: Tenants and staff smiling together after a busy badminton group session
     tint: true
     parallax: true
     class: banner-photo

@@ -8,8 +8,8 @@ eleventyNavigation:
   order: 1
 blocks:
   - type: image-background
-    image: /images/facebook-posts/2025-07-10T17-38-47Z-1304012165064897.jpg
-    image_alt: Blue Pits Housing Action tenants and staff smiling together on the bowling green
+    image: /images/facebook-posts/2025-03-17T12-39-50Z-1203318625134252.jpg
+    image_alt: Blue Pits Housing Action tenants and staff smiling together after badminton
     tint: true
     parallax: true
     class: banner-photo

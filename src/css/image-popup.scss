@@ -246,6 +246,21 @@ dialog.image-popup .popup-nav {
   }
 }
 
+dialog.image-popup .popup-caption {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: $space-xs $space-md;
+
+  font-size: $font-size-sm;
+  line-height: $line-height-normal;
+  color: $color-white;
+  text-align: center;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
 dialog.image-popup .popup-thumbs {
   scroll-behavior: smooth;
   scrollbar-width: none;

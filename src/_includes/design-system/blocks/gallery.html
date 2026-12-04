@@ -50,14 +50,11 @@ Parameters (via block object):
         </li>
       {%- endfor -%}
     </ul>
-    {%- assign gallery_block_images = block.items | map: "image" -%}
-    {% include "gallery-full-size-images.html", gallery: gallery_block_images %}
+    {% include "gallery-full-size-images.html", gallery: block.items %}
   </div>
   {%- if block.horizontal -%}
     {% include "slider-nav.html" %}
   </div>
   {%- endif -%}
-  {%- if block.masonry and block.horizontal != true -%}
-  <script type="module" src="{{ '/assets/js/masonry.js' | cacheBust }}"></script>
-  {%- endif -%}
+  {%- include "masonry-script.html", masonry: block.masonry, horizontal: block.horizontal -%}
 {%- endif -%}

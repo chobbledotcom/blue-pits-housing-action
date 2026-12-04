@@ -483,6 +483,7 @@ components:
         type: rich-text
         label: Intro Content (Markdown)
       - { name: horizontal, type: boolean, label: Horizontal Slider }
+      - { name: masonry, type: boolean, label: Masonry Grid }
       - { name: image_aspect_ratio, type: string, label: Image Aspect Ratio }
   block_split_callout:
     label: Split Callout

@@ -1066,6 +1066,7 @@ Renders social-media posts loaded from a directory of JSON files as a card grid 
 | `limit` | `number` | optional | None | Limit | Show at most this many posts, newest first. |
 | `intro_content` | `markdown` | optional | None | Intro Content (Markdown) | Markdown content rendered above the block in \`.prose\`. |
 | `horizontal` | `boolean` | optional | `false` | Horizontal Slider | If true, renders as a horizontal slider instead of a wrapping grid. |
+| `masonry` | `boolean` | optional | `false` | Masonry Grid | If true, renders as a masonry grid using uWrap for zero-reflow height prediction. |
 | `image_aspect_ratio` | `string` | optional | None | Image Aspect Ratio | Aspect ratio for images, e.g. \`"16/9"\`, \`"1/1"\`, \`"4/3"\`. |
 
 **Usage notes:** Posts are loaded per-block from the given directory, so one template serves Instagram, Facebook, or any other feed. Captions are shown as plain text and each card links out to the original post.

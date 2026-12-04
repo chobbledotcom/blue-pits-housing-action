@@ -195,6 +195,7 @@ const imagePopupDialogHtml = `
     <div class="popup-track" data-popup-track tabindex="0" role="group" aria-label="Images"></div>
     <button type="button" class="popup-nav" data-nav="next" aria-label="Next image"><span class="popup-nav-icon"></span></button>
   </div>
+  <p class="popup-caption" data-popup-caption hidden></p>
   <ul class="popup-thumbs" data-popup-thumbs hidden></ul>
   <p class="popup-status" data-popup-status aria-live="polite"></p>
 </dialog>

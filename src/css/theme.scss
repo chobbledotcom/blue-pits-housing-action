@@ -64,21 +64,29 @@ body.design-system {
 
 .design-system {
   // ---------------------------------------------------------------------------
-  // Header: logo and contact details on one row, the menu across the next,
-  // as the old site laid them out.
+  // Header: crisp white brand bar (logo + contact pills) over a full-bleed
+  // navy navigation bar with green active state, echoing Blue Pits' colours.
   // ---------------------------------------------------------------------------
   nav.site-nav {
-    border-bottom: 4px solid #509e48;
+    border-top: 4px solid var(--color-secondary);
+    border-bottom: 1px solid var(--color-accent);
+    box-shadow: 0 4px 18px rgb(24 42 90 / 9%);
 
-    .site-logo img {
-      height: 3.5rem;
+    .site-logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+
+      img {
+        height: 3.1rem;
+      }
     }
   }
 
   .header-contact {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-xs) var(--space-md);
+    gap: var(--space-xs);
 
     margin: 0;
     padding: 0;
@@ -88,23 +96,38 @@ body.design-system {
 
     li {
       display: flex;
-      gap: 0.4em;
+      gap: 0.45em;
       align-items: center;
+
+      padding: 0.4rem 0.85rem;
+      border: 1px solid var(--color-tint);
+      border-radius: 999px;
+
+      background: var(--body-background-alt);
+
+      transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+
+      &:hover {
+        border-color: var(--color-link);
+        background: var(--color-tint);
+      }
     }
 
     a {
       font-weight: 700;
+      color: var(--color-dark-bg);
       text-decoration: none;
     }
 
     svg {
       flex-shrink: 0;
-      width: 1.1em;
-      height: 1.1em;
-      color: var(--color-link);
+      width: 1.05em;
+      height: 1.05em;
+      color: var(--color-secondary);
     }
   }
-
   // ---------------------------------------------------------------------------
   // Sections: no zebra stripes, so the page reads as one document; plain
   // sections show the page's squares. Heroes, dark sections and the
@@ -193,7 +216,7 @@ body.design-system {
     min-height: clamp(18rem, 38vh, 26rem);
 
     img {
-      object-position: center 28%;
+      object-position: center 15%;
     }
   }
 
@@ -203,6 +226,10 @@ body.design-system {
   // ---------------------------------------------------------------------------
   ul.items > li {
     box-shadow: 0 2px 10px rgb(28 37 65 / 6%);
+
+    &:not(:has(> .image-link, > .video-wrapper, > .video-facade)) {
+      padding-top: var(--item-padding-inline);
+    }
 
     .image-link img {
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
@@ -353,6 +380,39 @@ body.design-system {
     color: var(--color-dark-bg);
   }
 
+  // Keep headings crisp white on dark split panels, CTA banners, and photo
+  // banners (these sit inside a plain <section> without .dark).
+  main > section .cta .prose h2,
+  main > section .image-background .prose h2,
+  main > section .split-full.dark-left .left .prose h2,
+  main > section .split-full.dark-right .right .prose h2,
+  main > section .split-full.primary-left .left .prose h2,
+  main > section .split-full.primary-right .right .prose h2 {
+    color: #fff;
+  }
+
+  // Deepen the CTA banner gradient so white text and links have high contrast.
+  .cta {
+    background: linear-gradient(135deg, #182a5a 0%, #264896 58%, #285d35 100%);
+    box-shadow: 0 12px 32px rgb(24 42 90 / 18%);
+
+    p {
+      color: #eef3ff;
+      opacity: 1;
+    }
+
+    .btn--secondary {
+      border-color: #fff;
+      color: var(--color-dark-bg);
+      background: #fff;
+
+      &:hover {
+        border-color: #e3eaf8;
+        color: var(--color-dark-bg);
+        background: #e3eaf8;
+      }
+    }
+  }
   // ---------------------------------------------------------------------------
   // Complaint form: its long introduction reads from the top beside the
   // fields.
@@ -545,28 +605,97 @@ body.design-system {
 
   @media (width >= 768px) {
     &.horizontal-nav nav.site-nav:not([data-menu][data-collapse="always"]) {
+      --header-gutter: max(
+        var(--space-lg),
+        calc((100% - 1200px) / 2 + var(--space-lg))
+      );
+
+      position: relative;
+      top: 0;
+
       flex-wrap: wrap;
-      row-gap: var(--space-xs);
+      gap: 0;
+      align-items: center;
+      justify-content: space-between;
+
+      margin-bottom: 0;
+      margin-inline: 0;
+      padding: 0;
+      border-bottom: none;
+      border-radius: 0;
+
+      background: #fff;
+
+      .site-logo {
+        padding: 0.7rem 0 0.7rem var(--header-gutter);
+      }
 
       .header-contact {
-        flex-direction: column;
-        align-items: flex-end;
+        align-items: center;
         order: 2;
         margin-left: auto;
+        padding: 0.7rem var(--header-gutter) 0.7rem 0;
       }
 
       .site-menu {
         flex-basis: 100%;
         order: 3;
-        padding-top: var(--space-xs);
-        border-top: 1px solid var(--color-accent);
+
+        padding: 0.4rem var(--header-gutter);
+
+        background: var(--color-dark-bg);
+        background-image: url("../assets/backgrounds/squares-faint.png");
+        background-blend-mode: multiply;
+
+        > ul {
+          gap: 0.25rem;
+          justify-content: flex-start;
+        }
+
+        > ul > li > a {
+          display: inline-block;
+
+          padding: 0.45rem 0.9rem;
+          border-radius: var(--border-radius);
+
+          font-size: 0.9375rem;
+          font-weight: 600;
+          color: #eef3ff;
+          text-decoration: none;
+
+          transition:
+            background-color 0.2s ease,
+            color 0.2s ease;
+
+          &:hover {
+            color: #fff;
+            background: rgb(255 255 255 / 14%);
+          }
+
+          &.active {
+            color: #fff;
+            background: var(--color-secondary);
+          }
+        }
       }
     }
   }
 
   @media (width < 768px) {
-    nav.site-nav .site-logo img {
-      height: 2.25rem;
+    &.sticky-mobile-nav {
+      padding-top: 3.2rem;
+    }
+
+    nav.site-nav {
+      border-bottom: 3px solid var(--color-secondary);
+
+      .site-logo img {
+        height: 2.25rem;
+      }
+    }
+
+    .header-contact li {
+      padding: 0.25rem 0.6rem;
     }
 
     .header-contact a {
@@ -577,7 +706,6 @@ body.design-system {
       display: none;
     }
   }
-
   // Respect reduced motion on hover zooms and badge motion.
   @media (prefers-reduced-motion: reduce) {
     ul.items > li .image-link img,

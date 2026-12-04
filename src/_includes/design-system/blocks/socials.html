@@ -6,8 +6,8 @@ Parameters (from block):
   limit               - Optional cap on how many posts show, newest first
   intro_content       - Optional markdown rendered above the posts
   horizontal          - If true, renders as a horizontal slider
+  masonry             - If true, renders as a masonry grid using uWrap
   image_aspect_ratio  - Optional aspect ratio for the thumbnails
-
 Captions come from third-party feeds, so every text value is escaped here
 rather than passed through the shared list-item templates.
 {%- endcomment -%}
@@ -20,7 +20,7 @@ rather than passed through the shared list-item templates.
 
 {%- if socialPosts.size > 0 -%}
   {%- if block.horizontal -%}<div class="slider-container">{%- endif %}
-  <ul class="items{% if block.horizontal %} slider{% endif %}" role="list">
+  <ul class="items{% if block.masonry and block.horizontal != true %} masonry{% endif %}{% if block.horizontal %} slider{% endif %}" role="list">
     {%- for post in socialPosts %}
     <li>
       {%- if post.data.thumbnail %}
@@ -40,4 +40,5 @@ rather than passed through the shared list-item templates.
   </ul>
   {%- if block.horizontal -%}{% include "slider-nav.html" %}{%- endif %}
   {%- if block.horizontal -%}</div>{%- endif %}
+  {%- include "masonry-script.html", masonry: block.masonry, horizontal: block.horizontal -%}
 {%- endif -%}

@@ -4,10 +4,10 @@ import {
   IMAGE_ASPECT_RATIO_FIELD,
   INTRO_CONTENT_FIELD,
   ITEMS_GRID_META,
+  MASONRY_FIELD,
   num,
   str,
 } from "#utils/block-schema/shared.js";
-
 export const type = "socials";
 
 export const fields = {
@@ -22,6 +22,7 @@ export const fields = {
   },
   intro_content: INTRO_CONTENT_FIELD,
   horizontal: HORIZONTAL_FIELD,
+  masonry: MASONRY_FIELD,
   image_aspect_ratio: IMAGE_ASPECT_RATIO_FIELD,
 };
 

@@ -1,7 +1,9 @@
 <div aria-hidden="true" class="gallery-full-size-images">
-  {%- for image in gallery -%}
-    {%- capture alt_text -%}{%- include "get-alt-text.html" -%}{%- endcapture -%}
-    <div class="full-image-{{ forloop.index }}">
+  {%- for entry in gallery -%}
+    {%- assign image = entry.image | default: entry -%}
+    {%- assign entry_caption = entry.caption | default: "" -%}
+    {%- capture alt_text -%}{%- include "get-alt-text.html", fallback: entry_caption -%}{%- endcapture -%}
+    <div class="full-image-{{ forloop.index }}"{% if entry_caption != "" %} data-caption="{{ entry_caption | escape }}"{% endif %}>
       {% image image, alt_text, "", "fade-in" %}
     </div>
   {% endfor %}

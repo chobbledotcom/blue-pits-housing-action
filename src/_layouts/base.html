@@ -32,7 +32,12 @@
     {%- endif -%}
     {%- assign footer_snippet_data = "footer-content" | snippet_data: pageLanguage.code -%}
     {%- if footer_snippet_data.blocks -%}
-      {%- include "design-system/blocks.html", blocks: footer_snippet_data.blocks -%}
+      {%- if hide_facebook_band -%}
+        {%- assign footer_blocks = footer_snippet_data.blocks | where: "type", "include" -%}
+      {%- else -%}
+        {%- assign footer_blocks = footer_snippet_data.blocks -%}
+      {%- endif -%}
+      {%- include "design-system/blocks.html", blocks: footer_blocks -%}
     {%- endif -%}
   </main>
   {%- include "design-system/footer.html" -%}

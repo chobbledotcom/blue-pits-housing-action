@@ -8,10 +8,9 @@ eleventyNavigation:
   order: 2
 blocks:
   - type: image-background
-    image: /images/facebook-posts/2025-03-17T12-39-50Z-1203318625134252.jpg
-    image_alt: Tenants and staff smiling together after a badminton session
+    image: /images/facebook-posts/2025-03-19T13-42-27Z-1205027004963414-2.jpg
+    image_alt: Tenants and staff giving thumbs up together at our fortnightly football session
     tint: true
-    parallax: true
     class: banner-photo
     badge: Unit 8 The Landings · 157 Oldham Road, Rochdale
     content: |

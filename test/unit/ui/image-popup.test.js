@@ -179,6 +179,31 @@ describe("openImagePopup", () => {
     );
     expect(loadings).toEqual(["eager", "eager", "eager", "lazy", "lazy"]);
   });
+
+  test("displays each slide's caption and hides the bar when absent", () => {
+    const source = document.createElement("div");
+    source.innerHTML = `
+      <div data-caption="Lake District kayaking">
+        <div class="image-wrapper"><img src="/a.jpg" alt="Kayaking"></div>
+      </div>
+      <div>
+        <div class="image-wrapper"><img src="/b.jpg" alt="Uncaptioned"></div>
+      </div>
+    `;
+    const dialog = setUpDialog();
+    openImagePopup({
+      wrappers: [...source.querySelectorAll(".image-wrapper")],
+      startIndex: 0,
+    });
+
+    const caption = dialog.querySelector("[data-popup-caption]");
+    expect(caption.hidden).toBe(false);
+    expect(caption.textContent).toBe("Lake District kayaking");
+
+    pressKey(dialog, "ArrowRight");
+    expect(caption.hidden).toBe(true);
+    expect(caption.textContent).toBe("");
+  });
 });
 
 describe("keyboard navigation", () => {
