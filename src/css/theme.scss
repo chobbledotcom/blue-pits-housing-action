@@ -131,25 +131,188 @@ body.design-system {
   .hero {
     padding-bottom: var(--space-xl);
     background: none;
+  }
 
-    h1::after {
-      content: "";
+  .hero h1::after,
+  .image-background h1::after,
+  .image-background h2::after {
+    content: "";
 
-      display: block;
+    display: block;
 
-      width: 4rem;
-      height: 4px;
-      margin: var(--space-sm) auto 0;
-      border-radius: 2px;
+    width: 4rem;
+    height: 4px;
+    margin: var(--space-sm) auto 0;
+    border-radius: 2px;
 
-      background: var(--color-secondary);
-    }
+    background: var(--color-secondary);
   }
 
   section.compact > .hero {
     padding-block: var(--space-xl);
   }
 
+  // ---------------------------------------------------------------------------
+  // Full-bleed photographic banners (image-background): brand blue-navy tint
+  // for crisp white text contrast, brighter green accent rule under headings,
+  // and smooth button/image motion.
+  // ---------------------------------------------------------------------------
+  .image-background {
+    &.tinted::before {
+      background: linear-gradient(
+        180deg,
+        rgb(20 35 72 / 58%) 0%,
+        rgb(24 42 90 / 78%) 100%
+      );
+    }
+
+    .badge {
+      border: 1px solid rgb(255 255 255 / 28%);
+      color: #fff;
+      background: rgb(24 42 90 / 68%);
+      backdrop-filter: blur(6px);
+    }
+
+    h1::after,
+    h2::after {
+      background: #6cc264;
+    }
+  }
+
+  // Keep the homepage hero banner taller on desktop so the full-bleed photo
+  // breathes without cutting off faces.
+  .image-background.hero-photo {
+    min-height: clamp(26rem, 56vh, 36rem);
+
+    img {
+      object-position: center 20%;
+    }
+  }
+
+  .image-background.banner-photo {
+    min-height: clamp(18rem, 38vh, 26rem);
+
+    img {
+      object-position: center 28%;
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Gallery and image-card polish: gentle image zoom on hover, crisp lift,
+  // and softer elevation on cards without breaking masonry's inline transform.
+  // ---------------------------------------------------------------------------
+  ul.items > li {
+    box-shadow: 0 2px 10px rgb(28 37 65 / 6%);
+
+    .image-link img {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    &:hover {
+      box-shadow: 0 12px 28px rgb(28 37 65 / 12%);
+
+      .image-link img {
+        transform: scale(1.045);
+      }
+    }
+  }
+
+  ul.items.masonry > li:hover {
+    border-color: var(--color-link);
+    box-shadow: 0 14px 30px rgb(28 37 65 / 14%);
+  }
+
+  // Split-image figures: subtle hover zoom and shadow matching cards.
+  .split > figure {
+    box-shadow: 0 8px 24px rgb(28 37 65 / 10%);
+
+    img {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    &:hover img {
+      transform: scale(1.03);
+    }
+  }
+
+  // Feature cards and icon badges: animated green-tinted badge on hover.
+  .feature {
+    box-shadow: 0 2px 10px rgb(28 37 65 / 6%);
+    transition:
+      transform 0.25s ease,
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+
+    .icon {
+      color: var(--color-link);
+      transition:
+        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.25s ease,
+        color 0.25s ease;
+    }
+
+    &:hover {
+      border-color: var(--color-link);
+      box-shadow: 0 10px 24px rgb(28 37 65 / 11%);
+
+      .icon {
+        transform: scale(1.08) rotate(-3deg);
+        color: #fff;
+        background: var(--color-secondary);
+      }
+    }
+  }
+
+  // Stats strip: clean card-backed figures with green top accents.
+  dl.stats {
+    gap: var(--space-md);
+  }
+
+  .stat {
+    flex: 1 1 11rem;
+
+    padding: var(--space-md);
+    border: 1px solid var(--color-accent);
+    border-top: 3px solid var(--color-secondary);
+    border-radius: var(--border-radius);
+
+    background: rgb(255 255 255 / 92%);
+    box-shadow: 0 2px 10px rgb(28 37 65 / 6%);
+
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgb(28 37 65 / 11%);
+    }
+  }
+
+  section.dark .stat {
+    border-color: rgb(255 255 255 / 16%);
+    border-top-color: #6cc264;
+    background: rgb(24 42 90 / 65%);
+
+    dd strong {
+      color: #fff;
+    }
+  }
+  // Dark sections: ensure icons and links stay crisp on navy.
+  section.dark {
+    a:not(.btn) {
+      color: #d7e4ff;
+
+      &:hover {
+        color: #fff;
+      }
+    }
+
+    .feature .icon {
+      color: #fff;
+      background: rgb(255 255 255 / 14%);
+    }
+  }
   // ---------------------------------------------------------------------------
   // Reading measure: long-form text sits in a centred column of about 70
   // characters at a slightly larger size, not across the full wide container.
@@ -165,11 +328,24 @@ body.design-system {
   }
 
   // Two white sections in a row would stack both paddings into one wide gap;
-  // the second drops its top padding so they read as one. The Facebook band
-  // and the accreditations below it keep theirs, as they change background.
+  // the second drops its top padding so they read as one. Full-bleed banners,
+  // dark sections, the Facebook band and accreditations keep theirs because
+  // they change background.
   main
-    > section:not(.dark, :has(> .hero), :has(.facebook-band-intro))
-    + section:not(.dark, :has(.facebook-band-intro), :has(.accreditations)) {
+    > section:not(
+      .dark,
+      :has(> .hero),
+      :has(> .image-background),
+      :has(> .split-full),
+      :has(.facebook-band-intro)
+    )
+    + section:not(
+      .dark,
+      :has(> .image-background),
+      :has(> .split-full),
+      :has(.facebook-band-intro),
+      :has(.accreditations)
+    ) {
     padding-top: 0;
   }
 
@@ -399,6 +575,24 @@ body.design-system {
 
     .header-contact li + li {
       display: none;
+    }
+  }
+
+  // Respect reduced motion on hover zooms and badge motion.
+  @media (prefers-reduced-motion: reduce) {
+    ul.items > li .image-link img,
+    .split > figure img,
+    .feature,
+    .feature .icon,
+    .stat {
+      transition: none;
+    }
+
+    ul.items > li:hover .image-link img,
+    .split > figure:hover img,
+    .feature:hover .icon,
+    .stat:hover {
+      transform: none;
     }
   }
 }

@@ -11,23 +11,29 @@ blocks:
     compact: true
     content: |
       # Board of Directors
-  - type: table-of-contents
-    title: Jump to Director
-    levels: "2"
-  - type: markdown
+
+      The Charitable Trustees providing strategic leadership and safe governance for Blue Pits Housing Action.
+  - type: split-image
     content: |
       ## Lynn Collins
 
-      Hi, I'm Lynn, the CEO of Blue Pits Housing Action. I'd like to introduce our Board of Directors also known as Charitable Trustees.
+      Hi, I'm Lynn, the CEO of Blue Pits Housing Action. I'd like to introduce our Board of Directors, also known as Charitable Trustees.
 
-      Our Trustees provide strategic leadership and have overall control of Blue Pits Housing Action. Our Trustees are responsible for making sure the charity is doing what it was set up to do. In our case;
+      Our Trustees provide strategic leadership and have overall control of Blue Pits Housing Action. Our Trustees are responsible for making sure the charity is doing what it was set up to do. In our case:
 
       1. To carry on for the benefit of the community the business of providing social housing and any associated amenities, services, advice or assistance for persons:
          - in necessitous circumstances upon terms appropriate to their means;
          - for whom it would be charitable to provide housing
 
       2. To promote or carry out any other charitable purpose that can be carried out by a company registered as a social landlord with the tenant services authority or such similar authority from time to time.
-
+    figure_src: /images/facebook-posts/2024-09-02T08-39-47Z-1037363535063096.jpg
+    figure_alt: "Blue Pits Housing Action Board of Trustees from left to right: Kathy, Chrissie, Sarah and Pete"
+    figure_caption: "Our Trustees (left to right): Kathy, Chrissie, Sarah and Pete"
+  - type: table-of-contents
+    title: Jump to Director
+    levels: "2"
+  - type: markdown
+    content: |
       **Meet our Trustees:**
 
       ## Sarah-Jayne Anderson - Chair

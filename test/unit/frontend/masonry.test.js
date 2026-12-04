@@ -379,4 +379,36 @@ describe("masonry layout", () => {
     await vi.advanceTimersByTimeAsync(100);
     expect(counting).toHaveBeenCalledTimes(perReflow);
   });
+
+  test.sequential("relayouts masonry once webfonts finish loading", async () => {
+    vi.useFakeTimers();
+    const fontListeners = { onDone: null };
+    const originalFonts = document.fonts;
+    Object.defineProperty(document, "fonts", {
+      configurable: true,
+      value: {
+        status: "loading",
+        ready: Promise.resolve(),
+        addEventListener: (type, fn) => {
+          if (type === "loadingdone") fontListeners.onDone = fn;
+        },
+      },
+    });
+
+    try {
+      const grid = mountGrid("items masonry", "<li><p>Font test</p></li>", 500);
+      runReady();
+      expect(typeof fontListeners.onDone).toBe("function");
+
+      setOffsetWidth(grid, 620);
+      fontListeners.onDone();
+      await vi.advanceTimersByTimeAsync(1);
+      expect(grid.children[0].style.width).toBe("620px");
+    } finally {
+      Object.defineProperty(document, "fonts", {
+        configurable: true,
+        value: originalFonts,
+      });
+    }
+  });
 });

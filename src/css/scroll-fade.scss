@@ -22,6 +22,21 @@
   }
 }
 
+// Masonry cards own their inline transform for column placement, so scroll-fade
+// must fade opacity alone rather than clobbering card positions.
+.design-system ul.items.masonry > li {
+  transform: none;
+  transition:
+    opacity 0.6s ease-out,
+    border-color 0.25s ease,
+    outline-color 0.25s ease,
+    box-shadow 0.25s ease;
+
+  &.scroll-visible {
+    transform: none;
+  }
+}
+
 // Respect reduced motion preferences
 @include breakpoints.reduced-motion {
   .design-system ul.items > li {

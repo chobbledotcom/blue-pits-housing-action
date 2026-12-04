@@ -156,6 +156,16 @@ onReady(() => {
     for (const container of containers) placeCards(container);
   };
 
+  const waitForFonts = async (relayout) => {
+    if (!document.fonts) return;
+    document.fonts.addEventListener("loadingdone", relayout);
+    if (document.fonts.status === "loading") {
+      await document.fonts.ready;
+      relayout();
+    }
+  };
+
   layoutAll();
   window.addEventListener("resize", debounce(layoutAll, 100));
+  waitForFonts(debounce(layoutAll, 0));
 });
